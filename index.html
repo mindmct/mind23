@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scopus Data Visualization</title>
+    <!-- เรียกใช้ Chart.js จาก CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .chart-wrapper {
+            margin-bottom: 50px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📊 Scopus Research Data Visualization (2025)</h1>
+
+        <!-- กราฟที่ 1: Top 10 Journals -->
+        <div class="chart-wrapper">
+            <h3 style="text-align: center;">Top 10 Sources (Journals)</h3>
+            <div class="chart-container">
+                <canvas id="journalChart"></canvas>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 40px 0;">
+
+        <!-- กราฟที่ 2: Top Keywords -->
+        <div class="chart-wrapper">
+            <h3 style="text-align: center;">Top Research Keywords</h3>
+            <div class="chart-container" style="height: 450px;">
+                <canvas id="keywordChart"></canvas>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Created for Data Visualization & GitHub Pages Assignment</p>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลกราฟที่ 1: วารสารยอดนิยม (ดึงจากไฟล์ CSV ของคุณ)
+        const journalLabels = [
+            'Applied Sciences', 
+            'Int. J. Advanced Comp. Sci.', 
+            'Multimedia Tools', 
+            'Electronics', 
+            'Information', 
+            'Comp. App. in Eng. Ed.', 
+            'Education Sciences', 
+            'Eng. App. of AI', 
+            'PLOS Comp. Biology', 
+            'J. of Supercomputing'
+        ];
+        const journalData = [19, 10, 8, 7, 7, 6, 5, 5, 4, 4];
+
+        // สร้างกราฟแท่ง
+        const ctx1 = document.getElementById('journalChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: journalLabels,
+                datasets: [{
+                    label: 'Number of Publications',
+                    data: journalData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'No. of Documents' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // ข้อมูลกราฟที่ 2: คีย์เวิร์ดยอดนิยม (ดึงจากไฟล์ CSV ของคุณ)
+        const keywordLabels = [
+            'Artificial Intelligence', 'Machine Learning', 'Deep Learning', 
+            'Generative AI', 'Computer Vision', 'Higher Education', 
+            'NLP', 'Quantum Computing', 'Large Language Models', 
+            'Neural Networks', 'Bibliometrics'
+        ];
+        const keywordData = [31, 29, 24, 11, 9, 8, 7, 6, 6, 6, 6];
+
+        // สร้างกราฟโดนัท
+        const ctx2 = document.getElementById('keywordChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: keywordLabels,
+                datasets: [{
+                    data: keywordData,
+                    backgroundColor: [
+                        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF',
+                        '#FF9F40', '#E7E9ED', '#8AC926', '#1982C4', '#F15BB5', '#00BBF9'
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
